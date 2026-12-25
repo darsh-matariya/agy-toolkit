@@ -1,16 +1,16 @@
 {
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
-  "name": "agy-in-chrome",
-  "displayName": "In Chrome",
-  "version": "1.0.1",
-  "description": "Lets the agent work visibly in your own Chrome: blue border, Stop button, moving cursor, and automatic choice of the right Chrome profile.",
+  "name": "agy-toolkit",
+  "displayName": "AGY Toolkit",
+  "version": "2.0.0",
+  "description": "Two skills for Antigravity: agy-in-chrome (the agent works visibly in your own Chrome) and rich-artifact (designed, interactive HTML artifacts).",
   "logo": "assets/logo.svg",
   "author": {
     "name": "Darsh Matariya",
     "url": "https://github.com/darsh-matariya"
   },
-  "homepage": "https://github.com/darsh-matariya/agy-in-chrome",
-  "repository": "https://github.com/darsh-matariya/agy-in-chrome",
+  "homepage": "https://github.com/darsh-matariya/agy-toolkit",
+  "repository": "https://github.com/darsh-matariya/agy-toolkit",
   "license": "MIT",
   "keywords": [
     "chrome",
@@ -18,11 +18,14 @@
     "automation",
     "chrome-devtools",
     "profiles",
-    "visible"
+    "visible",
+    "artifacts",
+    "html",
+    "design"
   ],
   "suggestedPrompts": [
     "In my Chrome, search Google for today's weather and tell me the result",
-    "In my Chrome, go to example.com and tell me the page title",
-    "In my Chrome, open the site I am logged in to and do this task for me"
+    "In my Chrome, open the site I am logged in to and do this task for me",
+    "Make an artifact: how an espresso shot works, from grind size to extraction time to taste"
   ]
 }

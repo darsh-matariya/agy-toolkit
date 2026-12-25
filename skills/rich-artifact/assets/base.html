@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>REPLACE: two-to-four-word page name</title>
+<!--
+  TECHNICAL SKELETON ONLY. It has no layout, no palette and no fonts on purpose.
+  The look comes from YOUR design brief. Never copy the look of an earlier artifact.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- REPLACE: Google Fonts link for the TYPE in your brief -->
+<style>
+/* VOICE   REPLACE
+   IDEA    REPLACE: one image or metaphor from THIS subject
+   PICTURE REPLACE: the figure that shows the IDEA
+   COLOUR  REPLACE: ground, ink, one accent
+   TYPE    REPLACE: display + text font
+   LAYOUT  REPLACE: first screen, and how it stacks on a phone */
+
+/* Theme: fill every value from the brief. light-dark(light, dark). */
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(REPLACE,REPLACE);
+  --ink:light-dark(REPLACE,REPLACE);
+  --soft:light-dark(REPLACE,REPLACE);   /* secondary text */
+  --line:light-dark(REPLACE,REPLACE);   /* rules and borders */
+  --accent:light-dark(REPLACE,REPLACE); /* the one sharp accent */
+  --display:REPLACE, system-ui, sans-serif;
+  --text:REPLACE, system-ui, sans-serif;
+  --mono:ui-monospace, Menlo, monospace;
+}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+
+/* Safe resets: keep these */
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 var(--text);overflow-x:clip}
+h1,h2,h3{font-family:var(--display);line-height:1.08;margin:0}
+p{max-width:68ch}
+img,svg{max-width:100%}
+#fig{display:block;width:100%;height:auto} /* the figure fills its box */
+code,pre{font-family:var(--mono);font-size:.88em}
+code{overflow-wrap:anywhere}
+pre,.scroll{overflow-x:auto}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.links{display:flex;flex-wrap:wrap;gap:10px 18px}.links>*{flex:none}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.copy-wrap{position:relative}.copy{position:absolute;top:8px;right:8px;min-height:32px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:600}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* YOUR LAYOUT AND COMPONENTS GO HERE, from the brief. */
+</style>
+</head>
+<body>
+
+<!-- YOUR PAGE GOES HERE, built from the brief.
+     Helpers you can use:
+     - <table class="stack"> inside <div class="scroll">  -> readable on phones
+     - <div class="copy-wrap"><button class="copy" type="button">Copy</button><pre><code>...</code></pre></div>
+     - <nav class="links">...</nav>  -> link rows that wrap and never overlap
+     - <svg id="fig" role="img" aria-label="REPLACE: what the figure shows"></svg>  -> drawn by drawFigure() below -->
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* Labels: mark each label with data-label="1|2|3" (1 = names, placed first; 3 = details) and each dot or node with data-node.
+   A label is a <text>, or a <g> that holds a text and its background. A name and its note are ONE label (one <g>). Put no transform on a label or on its parents.
+   Call fixLabels(svg) at the end of draw(). It moves a label that touches a placed label or a node to the nearest free spot,
+   hides it if it has data-optional and no spot is free, and logs "label overlap" in the console for each one that still touches. */
+const fixLabels=svg=>{
+  const vb=svg.viewBox.baseVal,hit=(a,b)=>a.x<b.x+b.width+4&&b.x<a.x+a.width+4&&a.y<b.y+b.height+4&&b.y<a.y+a.height+4;
+  const taken=[...svg.querySelectorAll('[data-node]')].map(n=>n.getBBox());
+  const labels=[...svg.querySelectorAll('[data-label]')].sort((a,b)=>(+a.dataset.label||9)-(+b.dataset.label||9));
+  for(const l of labels){
+    const b=l.getBBox(),s=b.height+4;
+    const spot=[[0,0],[0,-s],[0,s],[s,0],[-s,0],[0,-2*s],[0,2*s],[b.width/2+s,0],[-b.width/2-s,0]]
+      .map(([dx,dy])=>({x:b.x+dx,y:b.y+dy,width:b.width,height:b.height,dx,dy}))
+      .find(r=>r.x>=0&&r.y>=0&&r.x+r.width<=vb.width&&r.y+r.height<=vb.height&&!taken.some(t=>hit(r,t)));
+    if(spot){if(spot.dx||spot.dy)l.setAttribute('transform',`translate(${spot.dx} ${spot.dy})`);taken.push(spot);}
+    else if(l.hasAttribute('data-optional'))l.style.display='none';
+    else{taken.push(b);console.warn('label overlap:',l.textContent.trim());}
+  }
+};
+
+/* Figure: redraws at the real width. Replace the body of draw() with your drawing. */
+const fig=$('fig');
+if(fig){
+  const draw=()=>{
+    const w=fig.parentElement.clientWidth, narrow=w<560 /* measure the parent: the svg takes its size from its viewBox */, h=narrow?320:380;
+    fig.setAttribute('viewBox',`0 0 ${w} ${h}`);fig.setAttribute('height',h);
+    fig.innerHTML=''; /* REPLACE: build SVG shapes with var(--ink)/var(--accent) fills; shorter labels when narrow */
+    fixLabels(fig); /* keep this last: it moves labels apart and logs "label overlap" */
+  };
+  const figObserver=new ResizeObserver(draw);figObserver.observe(fig.parentElement);
+}
+
+/* Play: runs a process for ms milliseconds. step(t) gets t from 0 to 1 on each frame: redraw the figure and the numbers from t.
+   Under prefers-reduced-motion it jumps to the end. Use it for a "Pull the shot" / "Run" / "Send request" button. */
+const play=(ms,step,done)=>{const still=matchMedia('(prefers-reduced-motion: reduce)').matches,t0=performance.now();
+  const f=now=>{const t=still?1:Math.min(1,(now-t0)/ms);step(t);if(t<1)requestAnimationFrame(f);else if(done)done();};requestAnimationFrame(f);};
+
+/* Phone labels for .stack tables */
+for(const t of document.querySelectorAll('table.stack')){const h=[...t.rows[0].cells].map(c=>c.textContent);
+  for(const r of [...t.rows].slice(1))[...r.cells].forEach((c,i)=>c.dataset.l=h[i]||'');}
+
+/* Copy buttons */
+document.addEventListener('click',async e=>{const b=e.target.closest('.copy');if(!b)return;
+  try{await navigator.clipboard.writeText(b.nextElementSibling.innerText);b.textContent='Copied';}catch{b.textContent='Select and copy';}
+  setTimeout(()=>b.textContent='Copy',1500);});
+}
+</script>
+</body>
+</html>
