@@ -1,6 +1,6 @@
 ---
 name: agy-in-chrome
-description: Do a task in the user's own Chrome (their logins and profiles) visibly, like Claude in Chrome - a new background tab with a blue border, an "Antigravity is working here" label with a Stop button, and a cursor that moves and ripples on each click. Selects the correct Chrome profile automatically, or asks with Connect / Ignore tabs. Use when the user asks to do something "in my Chrome", "in my browser", in a site where they are logged in (Shopify admin, Google Docs, Gmail, dashboards), or says "agy in chrome" / "do it in chrome". For plain page reads, screenshots or debugging in a separate browser, use chrome-devtools.
+description: Do a task in the user's own Chrome (their logins and profiles) visibly, like Claude in Chrome - a new background tab with a blue border, an "Antigravity is working here" label with a Stop button, and a cursor that moves and ripples on each click. Selects the correct Chrome profile automatically, or asks with Connect / Ignore tabs. Use when the user asks to do something "in my Chrome", "in my browser", in a site where they are logged in (admin panels, documents, email, dashboards), or says "agy in chrome" / "do it in chrome". For plain page reads, screenshots or debugging in a separate browser, use chrome-devtools.
 user-invocable: true
 argument-hint: "task to do in your Chrome"
 ---
@@ -24,7 +24,7 @@ source "<skill dir>/scripts/agy.sh"
 agy_start "<task in a few words>" "<start url>" ["<site prefix>"]
 ```
 
-- `site prefix` selects the profile. It is a host or host+path, for example `admin.shopify.com/store/my-store`. If you do not give it, the skill uses the start URL.
+- `site prefix` selects the profile. It is a host or host+path, for example `example.com/path`. If you do not give it, the skill uses the start URL.
 - The output gives `pageId=<n> profile=<name> (<reason>)`. Tell the user which profile you use and why, in one line.
 - Chrome asks "Allow remote debugging?" only when the bridge starts. Never start, stop or restart the bridge yourself.
 
