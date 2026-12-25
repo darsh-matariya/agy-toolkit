@@ -1,0 +1,18 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "agy-in-chrome",
+  "displayName": "In Chrome",
+  "version": "1.0.0",
+  "description": "Lets the agent work visibly in your own Chrome: blue border, Stop button, moving cursor, and automatic choice of the right Chrome profile.",
+  "logo": "assets/logo.svg",
+  "author": { "name": "Darsh Matariya", "url": "https://github.com/darsh-matariya" },
+  "homepage": "https://github.com/darsh-matariya/agy-in-chrome",
+  "repository": "https://github.com/darsh-matariya/agy-in-chrome",
+  "license": "MIT",
+  "keywords": ["chrome", "browser", "automation", "chrome-devtools", "profiles", "visible"],
+  "suggestedPrompts": [
+    "In my Chrome, get yesterday's gross sales from my Shopify admin",
+    "In my Chrome, open my tracker sheet and count the rows marked done",
+    "In my Chrome, find the 10 oldest unfulfilled orders in my store"
+  ]
+}
