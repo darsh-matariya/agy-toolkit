@@ -9,21 +9,31 @@ An [Antigravity](https://antigravity.google) plugin with two skills:
 
 ## Install
 
-Run this command. It installs the plugin and opens the Chrome page for remote debugging:
+Run this command:
 
 ```bash
-agy plugin install https://github.com/darsh-matariya/agy-toolkit && open -a "Google Chrome" "chrome://inspect/#remote-debugging"
+agy plugin install https://github.com/darsh-matariya/agy-toolkit
 ```
-
-On the page that opens, **turn on remote debugging**. The agy-in-chrome skill cannot connect to Chrome without it. The rich-artifact skill does not need this step.
 
 **Manual install (no CLI):**
 
 ```bash
-git clone https://github.com/darsh-matariya/agy-toolkit ~/.gemini/config/plugins/agy-toolkit && open -a "Google Chrome" "chrome://inspect/#remote-debugging"
+git clone https://github.com/darsh-matariya/agy-toolkit ~/.gemini/config/plugins/agy-toolkit
 ```
 
 The plugin then shows in Antigravity (**Plugins > Installed**).
+
+### Turn on remote debugging in Chrome (for agy-in-chrome only)
+
+The agy-in-chrome skill cannot connect to Chrome without remote debugging. The rich-artifact skill does not need this step.
+
+1. Run this command. It opens the Chrome page for remote debugging:
+
+   ```bash
+   open -a "Google Chrome" "chrome://inspect/#remote-debugging"
+   ```
+
+2. On the page that opens, **turn on remote debugging**.
 
 ## Update
 
