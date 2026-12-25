@@ -25,7 +25,7 @@ git clone https://github.com/darsh-matariya/agy-toolkit ~/.gemini/config/plugins
 
 The plugin then shows in Antigravity (**Plugins > Installed**).
 
-> rich-artifact is also available as a separate plugin: [darsh-devx/rich-artifact](https://github.com/darsh-devx/rich-artifact). Install only one of the two plugins. If you install the two plugins, the agent sees the rich-artifact skill two times.
+> rich-artifact is also available as a separate plugin: [darsh-matariya/rich-artifact](https://github.com/darsh-matariya/rich-artifact). Install only one of the two plugins. If you install the two plugins, the agent sees the rich-artifact skill two times.
 
 ## Update
 
