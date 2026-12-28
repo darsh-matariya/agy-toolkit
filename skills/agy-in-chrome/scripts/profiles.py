@@ -69,7 +69,11 @@ def history_visits(pdir, site):
 def main():
     site = norm(sys.argv[1]).rstrip("/")
     pages = read_pages(sys.argv[2])
-    info = json.load(open(os.path.join(ROOT, "Local State")))["profile"]["info_cache"]
+    try:
+        info = json.load(open(os.path.join(ROOT, "Local State")))["profile"]["info_cache"]
+    except PermissionError:
+        sys.exit("ERROR: cannot read Chrome files in %s. The Antigravity terminal sandbox blocks them. "
+                 "Turn off the terminal sandbox in Antigravity settings, then try again." % ROOT)
 
     blobs = {d: session_blob(d) for d in info}
     owner = {}  # page id -> profile dir (only when one profile matches)

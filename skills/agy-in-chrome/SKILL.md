@@ -14,6 +14,7 @@ It adds a visible layer on the work tab. It does not use an extension.
 
 - Needs `node`, `jq`, `python3` and Chrome 144 or later on macOS.
 - The user must turn on `chrome://inspect/#remote-debugging` once, and click **Allow** when Chrome asks. Chrome asks only when the bridge starts.
+- If `agy_start` gives `Operation not permitted` on the Chrome files, the Antigravity terminal sandbox is on. Tell the user to turn off the terminal sandbox in Antigravity settings. Do not ask for Full Disk Access.
 
 ## Start
 
