@@ -33,6 +33,20 @@ Make an artifact: how an espresso shot works, from grind size to extraction time
 
 The agent replies with the `file://` path of the HTML page. Open it in a browser.
 
+## Saved copy in your project
+
+The agent also saves a copy of each artifact in the `artifacts/` folder of your open workspace:
+
+```text
+<workspace>/artifacts/<slug>.html
+```
+
+- If the workspace is a git repo, the agent adds `artifacts/` to its `.gitignore`. Git does not commit or push the copies.
+- When the agent changes an artifact, it updates the copy too.
+- If no workspace is open, the agent does not make a copy.
+
+To share an artifact, send its `.html` file (for example in Slack or email). The person opens it in a browser.
+
 ## How it works
 
 ```text

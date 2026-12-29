@@ -16,12 +16,18 @@ Save ONE file in the artifact directory of this conversation (`<appDataDir>/brai
 
 - **`<slug>.html`** - the whole artifact. One self-contained file: inline CSS, inline JS, inline SVG. Start from `assets/base.html`.
 
+Then keep a copy in the workspace, if this conversation has an active workspace:
+
+- Copy the file to **`<workspace>/artifacts/<slug>.html`**. Make the `artifacts/` folder if it does not exist.
+- If the workspace is a git repo, make sure that its root `.gitignore` has the line `artifacts/`. Add the line if it is missing. Make the `.gitignore` file if it does not exist. Do not change other lines.
+- If there is no workspace, do not make a copy.
+
 Rules:
-- Do NOT create a `.md` file, a companion file, a summary file or any other file. Everything (TL;DR, key facts, diagrams, tables, sources) goes inside the HTML page.
+- Do NOT create a `.md` file, a companion file, a summary file or any other file (the only exception is the workspace copy above). Everything (TL;DR, key facts, diagrams, tables, sources) goes inside the HTML page.
 - The page is local only. Do NOT deploy, publish or upload it, and do NOT create a public URL.
 - The page can load only Google Fonts and pinned libraries from `cdnjs.cloudflare.com` or `cdn.jsdelivr.net`. Give each font a system fallback, so the page still reads well offline.
 - No build step, no framework, no npm install.
-- When you update an artifact, edit the same HTML file. Do not make a second copy.
+- When you update an artifact, edit the same HTML file. Do not make a second copy. Then copy it again to `<workspace>/artifacts/<slug>.html`, so that the two files stay the same.
 
 ## Workflow
 
@@ -43,7 +49,8 @@ Rules:
    - `open "<path>/<slug>.html"` (macOS) to show it to the user.
    - If you have a browser or screenshot tool, look at it at 1280px and at 400px wide, in light and in dark mode. Click each control once. Check the browser console for errors and for "label overlap" warnings. Select each item of the figure once and look again, because the labels change.
    - Run the Quality check below. Fix what fails. Do not loop more than once.
-8. **Reply** with one sentence on what the page shows, and the `file://` path of the HTML page.
+8. **Copy** the file to `<workspace>/artifacts/<slug>.html` and check `.gitignore` (see "Output").
+9. **Reply** with one sentence on what the page shows, and the `file://` path of the HTML page. If you made a workspace copy, also give its path.
 
 ## Quality check
 
